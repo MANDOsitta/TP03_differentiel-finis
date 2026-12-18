@@ -4,7 +4,7 @@
 | Membre | Contribution principale | Ligne de code / résultat que le membre sait justifier |
 |---|---|---|
 | MANDO Sitta (20240796) | poisson1d + convergence Q1-Q4 | `b(1) = b(1) + alpha` : la valeur du bord gauche passe dans le second membre. Résultat : ordre p = 2,0013  |
-| [NOM 2] | [ex. chaleurFTCS + stabilité Q5-Q9] | [ex. tableau `Unouveau`] |
+| NIKIEMA Lamini (20240588) | chaleurFTCS + stabilité Q5-Q9 | Unouveau(2:N) = U(2:N) + r*(...) : un tableau séparé pour que tous les points utilisent les anciennes valeurs. Résultat : pour r = 0,597, G19 = -1,373, donc instable |
 | [NOM 3] | [ex. ondes1d + Q11-Q14] | [ex. facteur 0.5 du premier pas] |
 
 ## Version et relance

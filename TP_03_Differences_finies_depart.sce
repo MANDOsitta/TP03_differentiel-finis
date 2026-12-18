@@ -39,10 +39,25 @@ endfunction
 // Les charger dans une session distincte pour comparer a votre propre code.
 // Ne pas remplacer les sorties par les valeurs de reference.
 // Transfert Q2 : u=1+2*x+sin(2*%pi*x), determiner source et bords.
-// Ajouter les profils de chaleur aux temps 0,0.025,0.05,0.1.
-// Commencer par les tests affine et quadratique du sujet.
-// Puis construire le tableau N,h,Einf,E2h,p,rho pour N=[20 40 80].
-// Ne pas effacer les tests de validation une fois qu'ils passent.
+if size(N,"*")<>1 | ~isreal(N) | N<3 | N<>floor(N) | isnan(N) | isinf(N) then error("N doit etre un entier >=3"); end
+    if size(T,"*")<>1 | ~isreal(T) | T<=0 | isnan(T) | isinf(T) then error("T doit etre fini et positif"); end
+    if size(nucible,"*")<>1 | ~isreal(nucible) | nucible<=0 | isnan(nucible) | isinf(nucible) then error("nucible doit etre fini et positif"); end
+    h=1/N; x=(0:N)'*h;
+    m=ceil(T/(nucible*h)); dt=T/m; nu=dt/h;
+    G=g(x);
+    if or(size(G)<>[N+1,1]) | ~isreal(G) | or(isnan(G)) | or(isinf(G)) then error("g invalide"); end
+    if abs(G(1))>1d-10 | abs(G($))>1d-10 then error("donnee initiale incompatible avec les bords"); end
+    W=zeros(N+1,m+1);
+    W(2:N,1)=G(2:N);
+    W(2:N,2)=W(2:N,1)+0.5*nu^2*(W(1:N-1,1)-2*W(2:N,1)+W(3:N+1,1));
+    for j=2:m
+        W(2:N,j+1)=2*W(2:N,j)-W(2:N,j-1)+nu^2*(W(1:N-1,j)-2*W(2:N,j)+W(3:N+1,j));
+    end
+    H=zeros(m+1,2);
+    for j=1:m+1
+        H(j,:)=[(j-1)*dt, norm(W(:,j),%inf)];
+    end
+    U=W(:,$);
 
 function [x,U,nu,H,dt,W]=ondes1d(N,T,nucible,g)
     // Q11-Q14 : c=1, vitesse initiale nulle, bords fixes.

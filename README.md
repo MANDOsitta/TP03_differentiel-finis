@@ -5,7 +5,7 @@
 |---|---|---|
 | MANDO Sitta (20240796) | poisson1d + convergence Q1-Q4 | `b(1) = b(1) + alpha` : la valeur du bord gauche passe dans le second membre. Résultat : ordre p = 2,0013  |
 | NIKIEMA Lamini (20240588) | chaleurFTCS + stabilité Q5-Q9 | Unouveau(2:N) = U(2:N) + r*(...) : un tableau séparé pour que tous les points utilisent les anciennes valeurs. Résultat : pour r = 0,597, G19 = -1,373, donc instable |
-| [NOM 3] | [ex. ondes1d + Q11-Q14] | [ex. facteur 0.5 du premier pas] |
+| BELEM Sita Safiatou Hani (20240195) | ondes1d + Q11-Q14 | 0.5*nu^2*(...) dans le premier pas : facteur 1/2 dû à la vitesse initiale nulle. Résultat : pour nu = 1,081, lambda = 2,217, donc instable |
 
 ## Version et relance
 - Scilab : 6.1.1

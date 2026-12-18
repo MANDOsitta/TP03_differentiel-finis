@@ -6,12 +6,18 @@ function [x,U,rho]=poisson1d(N,f,alpha,beta)
     if size(alpha,"*")<>1 | ~isreal(alpha) | isnan(alpha) | isinf(alpha) then error("alpha doit etre reel fini"); end
     if size(beta,"*")<>1 | ~isreal(beta) | isnan(beta) | isinf(beta) then error("beta doit etre reel fini"); end
     h=1/N; x=(0:N)'*h; n=N-1;
-    // TODO 1 : construire A=tridiag(-1,2,-1) et b=h^2*f(x intérieurs).
-    // A est ici la matrice sans facteur 1/h^2 ; A_h=A/h^2.
-    // Ajouter alpha et beta au bon endroit ; résoudre A\b.
-    // Verifier que f(x(2:N)) est un vecteur reel fini de taille (N-1,1).
-    error("TODO poisson1d : assemblage et résolution");
-    // U=[alpha;Uint;beta]; rho=norm((A*Uint-b)/h^2,%inf);
+        xi = x(2:N);
+    F = f(xi);
+    if or(size(F) <> [n,1]) | ~isreal(F) | or(isnan(F)) | or(isinf(F)) then
+        error("f doit renvoyer un vecteur reel fini de taille N-1");
+    end
+    A = 2*eye(n,n) - diag(ones(n-1,1),1) - diag(ones(n-1,1),-1);
+    b = h^2*F;
+    b(1) = b(1) + alpha;
+    b(n) = b(n) + beta;
+    Uint = A\b;
+    U = [alpha; Uint; beta];
+    rho = norm((A*Uint - b)/h^2, %inf);
 endfunction
 function [x,U,r,histoire,dt]=chaleurFTCS(N,T,rcible,epsilon)
     if size(N,"*")<>1 | ~isreal(N) | N<3 | N<>floor(N) | isnan(N) | isinf(N) then error("N doit etre un entier >=3"); end

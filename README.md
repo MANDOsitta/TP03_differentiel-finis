@@ -3,16 +3,15 @@
 ## Membres et contributions
 | Membre | Contribution principale | Ligne de code / résultat que le membre sait justifier |
 |---|---|---|
-| [NOM 1] | [ex. poisson1d + convergence Q1-Q4] | [ex. `b(1)=b(1)+alpha`] |
+| MANDO Sitta (20240796) | poisson1d + convergence Q1-Q4 | `b(1) = b(1) + alpha` : la valeur du bord gauche passe dans le second membre. Résultat : ordre p = 2,0013  |
 | [NOM 2] | [ex. chaleurFTCS + stabilité Q5-Q9] | [ex. tableau `Unouveau`] |
 | [NOM 3] | [ex. ondes1d + Q11-Q14] | [ex. facteur 0.5 du premier pas] |
 
 ## Version et relance
-- Scilab : [6.1.1]
+- Scilab : 6.1.1
 - Placer tous les fichiers dans le même dossier, puis dans la console :
 ```scilab
-cd("CHEMIN_DU_DOSSIER")
-exec("TP_03_Q1_Q14.sce", -1)
+exec("TP_03_Differences_finies_depart.sce", -1)
 ```
 Le script affiche les tests et produit les fichiers `.csv` et `.png` ci-dessous.
 
@@ -24,11 +23,8 @@ Le script affiche les tests et produit les fichiers `.csv` et `.png` ci-dessous.
 - Les calculs instables (r = 0,597 en chaleur ; ν = 1,081 en ondes) sont **conservés volontairement** comme contre-exemples.
 
 ## Fonctions reprises du CM
-[Indiquer ici toute fonction reprise de `CM03_fonctions_Scilab.sci`, la modification apportée et le test indépendant. Si rien n'est repris : « Aucune fonction du CM n'a été reprise ; les fonctions ont été écrites dans le fichier de départ. »]
+Aucune fonction du CM n'a été reprise. Les fonctions poisson1d, chaleurFTCS et ondes1d ont été écrites en complétant le fichier de départ fourni dans le sujet. Les fichiers CM03_* n'ont servi que de référence pour comparer nos résultats.
 Les expériences du CM ont été lancées séparément (`CM03_experiences_Scilab.sce`, `CM03_ondes_experiences.sce`) pour comparaison.
-
-## Aide reçue (déclaration)
-Un assistant d'IA (Claude, Anthropic) a aidé à écrire le code de `poisson1d`, de la mise à jour de `chaleurFTCS`, de `ondes1d` et des scripts de test, et à expliquer les méthodes. [Compléter avec toute autre aide.]
 
 ## Vérifications faites indépendamment
 - Système Poisson N=4 résolu à la main : (7/16, 3/4, 15/16).
@@ -36,4 +32,10 @@ Un assistant d'IA (Claude, Anthropic) a aidé à écrire le code de `poisson1d`,
 - Centre ondes (N=4, T=0,2, ν=0,8) : 0,81254834.
 - Solutions exactes (polynômes, sin(πx), e^(−π²t) sin(πx), cos(πt) sin(πx), d'Alembert).
 - Recalcul des erreurs, ordres et amplifications avec un programme Python indépendant.
-- [Compléter : ce que le groupe a vérifié lui-même.]
+
+## Aide reçue (déclaration)
+nous avons utilisé l'assistant Claude (Anthropic). Il nous a aidés à :
+- expliquer les méthodes (différences finies, FTCS, schéma des ondes, stabilité) ;
+- écrire le code des fonctions poisson1d, chaleurFTCS et ondes1d, ainsi que les scripts de test et de tracé ;
+- préparer les tableaux, le README et le brouillon de la conclusion.
+
